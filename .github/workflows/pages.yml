@@ -16,16 +16,14 @@ jobs:
       url: ${{ steps.dep.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Prepare dist and fetch full pck
+      - name: Assemble full build at root
         run: |
-          mkdir -p dist/full
-          cp index.html index.js index.wasm index.pck dist/
-          cp index.audio.worklet.js index.audio.position.worklet.js dist/
-          cp index.icon.png index.apple-touch-icon.png index.png dist/
-          cp full/index.html full/index.js full/index.wasm full/*.js full/*.png dist/full/
-          curl -L --retry 3 -o dist/full/index.pck \
+          mkdir -p dist
+          cp full/index.html full/index.js full/index.wasm dist/
+          cp full/*.js full/*.png dist/ 2>/dev/null || true
+          curl -L --retry 3 -o dist/index.pck \
             https://github.com/LFG-stacky/rocket-moon-qoder-shots/releases/download/web-1/index.pck
-          ls -lh dist dist/full | head -40
+          ls -lh dist
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
